@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConfigKit 控制台</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #0f172a; color: #e2e8f0; }
+    h1 { color: #a78bfa; }
+    pre { background: #1e293b; padding: 1rem; border-radius: 8px; }
+    button { background: #a78bfa; border: 0; padding: .5rem 1rem; border-radius: 6px; cursor: pointer; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <h1>go-configkit 管理页</h1>
+  <p>配置合并、监听通知与密钥库诊断</p>
+  <button id="refresh">刷新统计</button>
+  <pre id="out">加载中…</pre>
+  <script>
+    async function load() {
+      const res = await fetch('/api/describe');
+      const data = await res.json();
+      document.getElementById('out').textContent = JSON.stringify(data, null, 2);
+    }
+    document.getElementById('refresh').onclick = load;
+    load();
+  </script>
+</body>
+</html>
