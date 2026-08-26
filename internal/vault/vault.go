@@ -22,13 +22,14 @@ func New() *Vault {
 }
 
 // Put encrypts and stores a secret.
+//
+// Encryption runs before the store is touched, so a failed Put never leaves
+// plaintext residue behind and never clobbers a previously stored ciphertext:
+// on error the store is left exactly as it was.
 func (v *Vault) Put(ctx context.Context, key, value string) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	v.mu.Lock()
-	v.store[key] = value
-	v.mu.Unlock()
 	enc, err := Encrypt(value)
 	if err != nil {
 		return err
